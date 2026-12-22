@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpine Ascents — Mountaineering Information Portal</title>
+    <meta
+      name="description"
+      content="Alpine Ascents responsive mountaineering information portal built with HTML5, CSS3, Bootstrap 5, JavaScript, jQuery, Leaflet, and JSON."
+    />
+    <meta property="og:title" content="Alpine Ascents — Mountaineering Information Portal" />
+    <meta
+      property="og:description"
+      content="Explore mountaineering history, styles, techniques, sheltering, hazards, records, global clubs with geolocation mapping, gallery, latest developments, guidelines, and contact info."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Leaflet Map CSS (CDN) -->
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+
+    <!-- Custom Stylesheet (uses local bundled DM Sans & DM Mono fonts) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+        <div class="container-xl px-3 px-lg-4">
+          <a class="brand-link me-lg-3" href="#home" data-jump="home">
+            <img src="assets/logo.svg" alt="Alpine Ascents logo" width="28" height="28" />
+            <span>Alpine Ascents</span>
+          </a>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainMenu"
+            aria-controls="mainMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <i class="bi bi-list fs-4 text-main-alpine"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+              <li class="nav-item"><a class="nav-link nav-link-alpine active" href="#home" data-jump="home">Home</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#about" data-jump="about">About</a></li>
+
+              <!-- Fade-In / Fade-Out Guide Dropdown (jQuery) -->
+              <li class="nav-item dropdown dropdown-fade">
+                <a class="nav-link nav-link-alpine dropdown-toggle" href="#guide" id="guideDropdown" role="button" data-jump="guide" aria-expanded="false">Guide</a>
+                <ul class="dropdown-menu dropdown-menu-alpine" aria-labelledby="guideDropdown">
+                  <li><a class="dropdown-item" href="#guide" data-jump="guide" data-tab="history">History</a></li>
+                  <li><a class="dropdown-item" href="#guide" data-jump="guide" data-tab="styles">Types &amp; Styles</a></li>
+                  <li><a class="dropdown-item" href="#guide" data-jump="guide" data-tab="techniques">Techniques</a></li>
+                  <li><a class="dropdown-item" href="#guide" data-jump="guide" data-tab="sheltering">Sheltering</a></li>
+                  <li><a class="dropdown-item" href="#guide" data-jump="guide" data-tab="hazards">Hazards</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#records" data-jump="records">Records</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#clubs" data-jump="clubs">Clubs</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#gallery" data-jump="gallery">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#developments" data-jump="developments">Latest</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#guidelines" data-jump="guidelines">Guidelines</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-alpine" href="#contact" data-jump="contact">Contact</a></li>
+            </ul>
+
+            <!-- Top-Right Theme Toggle + Browser-Local Visitor Counter beside Logo -->
+            <div class="d-flex align-items-center gap-2 ms-lg-2 pt-2 pt-lg-0">
+              <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle light or dark theme" title="Switch light/dark theme">
+                <i id="iconMoon" class="bi bi-moon"></i>
+                <i id="iconSun" class="bi bi-sun"></i>
+              </button>
+              <div class="visitor-box" title="Browser-local visit count stored in LocalStorage (not a global server-side counter)">
+                <img src="assets/logo.svg" alt="Alpine Ascents badge" width="16" height="16" class="rounded-1" />
+                <span>Visits</span>
+                <strong id="visitorCountValue">1</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ==================== 1. HOME / HERO REVEAL ==================== -->
+      <section id="home" class="hero-section">
+        <canvas id="heroCanvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+        <div class="container-xl px-3 px-lg-4 hero-content">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <p class="kicker-text">Alpine Ascents &middot; Est. 1986 &middot; Seattle, USA</p>
+              <h1 class="hero-heading">Built for the Ascent.</h1>
+              <p class="hero-description">
+                Complete mountaineering information portal covering alpine history, climbing styles, techniques, sheltering, hazards, records, global clubs, and safety guidelines.
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="#guide" class="btn-alpine" data-jump="guide" data-tab="history">Explore Guide</a>
+                <a href="#clubs" class="btn-alpine-outline" data-jump="clubs">Clubs &amp; Map</a>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="hero-stage" id="heroStage">
+                <div class="hero-tilt-box" id="heroTiltWrap">
+                  <div class="hero-photo-frame">
+                    <img id="heroStageImg" src="assets/images/hero-summit.jpg" alt="Two roped mountaineers ascending a sunlit snow ridge" />
+                    <div class="hero-photo-caption">
+                      <div class="small mono opacity-75" id="heroStageMeta">4,150 m &middot; Western Alps</div>
+                      <div class="fw-bold fs-5" id="heroStageTitle">Summit Ridge Progression</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="hero-shadow" aria-hidden="true"></div>
+
+                <div class="scene-switcher" role="group" aria-label="Select hero discipline preview">
+                  <button type="button" class="swatch-btn active" data-hero-scene="summit">
+                    <span class="swatch-dot" style="background:#3d5740;"></span> Summit Ridge
+                  </button>
+                  <button type="button" class="swatch-btn" data-hero-scene="ice">
+                    <span class="swatch-dot" style="background:#3b6978;"></span> Glacier Ice
+                  </button>
+                  <button type="button" class="swatch-btn" data-hero-scene="shelter">
+                    <span class="swatch-dot" style="background:#b45309;"></span> High Col Camp
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ABOUT MOUNTAINEERING ==================== -->
+      <section id="about" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <div class="row g-4 g-lg-5 align-items-stretch">
+            <div class="col-lg-5 d-flex flex-column justify-content-center">
+              <p class="kicker-text">About Mountaineering</p>
+              <h2 class="section-heading mb-3">Discipline, Judgment &amp; Alpine Craft.</h2>
+              <p class="small text-main-alpine lh-lg mb-3">
+                Mountaineering—also called mountain climbing—is the sport of attaining, or attempting to attain, high points in mountainous regions across rock, snow, and glacier terrain. Because conditions shift rapidly, safe climbing requires preparation, technical skill, and respect for mountain hazards.
+              </p>
+              <p class="small text-muted-alpine lh-lg mb-0">
+                Unlike court or track sports, mountaineering lacks a single universal rulebook. Climbers rely on time-tested techniques, ethical Leave No Trace stewardship, and international guiding standards championed by Alpine Ascents and partner clubs worldwide.
+              </p>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3 h-100" id="aboutHighlightsGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4-CHAPTER SCROLL WIPE SHOWCASE ==================== -->
+      <section id="showcaseSection" class="showcase-track" aria-label="Mountaineering chapters">
+        <div class="showcase-sticky">
+          <div class="showcase-slide active"><img src="assets/images/hero-summit.jpg" alt="Mountaineers ascending a sunlit snow ridge" /></div>
+          <div class="showcase-slide"><img src="assets/images/ice-technique.jpg" alt="Climber ascending steep blue glacier ice" /></div>
+          <div class="showcase-slide"><img src="assets/images/alpine-shelter.jpg" alt="Four-season dome tent glowing on a mountain col" /></div>
+          <div class="showcase-slide"><img src="assets/images/himalaya-ridge.jpg" alt="Roped team traversing a Himalayan ridge above clouds" /></div>
+          <div class="showcase-overlay"></div>
+
+          <div class="showcase-hud">
+            <div class="showcase-caption" id="showcaseCaption" style="max-width:600px;">
+              <div class="small mono opacity-75 mb-2" id="captionChapter">01 / 04 &middot; History &amp; Purpose</div>
+              <h2 class="showcase-title mb-2" id="captionTitle">Above the Cloud Line</h2>
+              <p class="mb-0 opacity-75" id="captionSub">High-altitude mountaineering uniting endurance, judgment, and alpine heritage since 1786.</p>
+            </div>
+            <div class="showcase-dots" role="group" aria-label="Jump to showcase chapter">
+              <button type="button" class="stage-dot active" data-stage-dot="0" aria-label="Chapter 1"></button>
+              <button type="button" class="stage-dot" data-stage-dot="1" aria-label="Chapter 2"></button>
+              <button type="button" class="stage-dot" data-stage-dot="2" aria-label="Chapter 3"></button>
+              <button type="button" class="stage-dot" data-stage-dot="3" aria-label="Chapter 4"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== POPULAR MOUNTAINEERING DESTINATIONS ==================== -->
+      <section id="destinations" class="page-section" aria-label="Popular mountaineering destinations">
+        <div class="container-xl px-3 px-lg-4">
+          <div class="mb-4 mb-md-5">
+            <p class="kicker-text">World-Renowned Peaks</p>
+            <h2 class="section-heading">Popular Mountaineering Destinations.</h2>
+            <p class="section-subtext mb-0">Explore four iconic summits spanning the Himalaya, Karakoram, European Alps, and Alaska Range—each offering distinct terrain, elevation, and history.</p>
+          </div>
+          <div class="row g-4" id="destinationsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== BENTO GRID + 3D WIREFRAME ==================== -->
+      <section class="page-section pt-0" aria-label="Quick discipline links">
+        <div class="container-xl px-3 px-lg-4">
+          <h2 class="section-heading mb-4">Explore by Terrain &amp; Discipline.</h2>
+          <div class="bento-grid">
+            <a href="#guide" class="bento-tile bento-tall" data-jump="guide" data-tab="history">
+              <img src="assets/images/himalaya-ridge.jpg" alt="Himalayan ridge above clouds" class="bento-img" />
+              <div class="bento-caption">
+                <h3 class="h3 fw-bold mb-1">1786 to Modern Alpinism</h3>
+                <p class="mb-0 opacity-75">Read the full chronological timeline of landmark ascents.</p>
+              </div>
+            </a>
+            <a href="#guide" class="bento-tile bento-top" data-jump="guide" data-tab="hazards">
+              <img src="assets/images/ice-technique.jpg" alt="Glacier ice climbing hazard terrain" class="bento-img" />
+              <div class="bento-caption">
+                <h3 class="h4 fw-bold mb-1">Objective Hazards</h3>
+                <p class="mb-0 opacity-75">Avalanches, altitude sickness &amp; prevention steps.</p>
+              </div>
+            </a>
+            <a href="#records" class="bento-tile bento-bottom" data-jump="records">
+              <canvas id="mountainCanvas" class="wireframe-canvas" aria-hidden="true"></canvas>
+              <div class="bento-caption bento-caption-plain">
+                <div>
+                  <h3 class="h4 fw-bold mb-1">3D Terrain Relief</h3>
+                  <p class="mb-0 small text-muted-alpine">Hover to rotate wireframe</p>
+                </div>
+                <span class="spec-badge">8,849 m Ref</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3–7. MOUNTAINEERING GUIDE (HISTORY, STYLES, TECHNIQUES, SHELTERING, HAZARDS) ==================== -->
+      <section id="guide" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <p class="kicker-text">Field Manual &middot; Loaded from JSON</p>
+          <h2 class="section-heading">Mountaineering Guide.</h2>
+          <p class="section-subtext mb-4">Explore History, Types &amp; Styles, Techniques, Sheltering, and Hazards with smooth jQuery transitions.</p>
+
+          <div class="pill-bar mb-4" role="tablist" aria-label="Mountaineering guide chapters">
+            <button type="button" class="pill-tab guide-tab-btn active" data-guide-tab="history" role="tab" aria-selected="true">History</button>
+            <button type="button" class="pill-tab guide-tab-btn" data-guide-tab="styles" role="tab" aria-selected="false">Types &amp; Styles</button>
+            <button type="button" class="pill-tab guide-tab-btn" data-guide-tab="techniques" role="tab" aria-selected="false">Techniques</button>
+            <button type="button" class="pill-tab guide-tab-btn" data-guide-tab="sheltering" role="tab" aria-selected="false">Sheltering</button>
+            <button type="button" class="pill-tab guide-tab-btn" data-guide-tab="hazards" role="tab" aria-selected="false">Hazards</button>
+          </div>
+
+          <div id="guidePanelContent"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. MOUNTAINEERING RECORDS ==================== -->
+      <section id="records" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <p class="kicker-text">Historic Ledger</p>
+          <h2 class="section-heading">Verified Records.</h2>
+          <p class="section-subtext mb-4">Filter by category, search by peak, climber, region, or year, and click Year to sort.</p>
+
+          <div class="row g-3 align-items-center mb-4">
+            <div class="col-lg-7"><div class="d-flex flex-wrap gap-2" id="recordFilterBar" role="group" aria-label="Filter records by category"></div></div>
+            <div class="col-lg-5">
+              <input type="search" id="recordSearchInput" class="form-control form-control-alpine" placeholder="Search peak, climber, region, or year…" aria-label="Search mountaineering records" />
+            </div>
+          </div>
+
+          <div class="card-alpine overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 alpine-table">
+                <thead>
+                  <tr>
+                    <th id="sortYearBtn" scope="col" tabindex="0" role="button" aria-label="Sort records by year" style="cursor:pointer;">Year <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></th>
+                    <th scope="col">Achievement</th>
+                    <th scope="col">Holder(s)</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="text-end">Metric</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="recordsEmptyState" class="text-center py-4 text-muted-alpine d-none">No records match your search.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9–10. ORGANIZATIONS, CLUBS MAP & SUCCESS STORIES ==================== -->
+      <section id="clubs" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <p class="kicker-text">HTML5 Geolocation API &middot; Leaflet Map</p>
+              <h2 class="section-heading">Organizations &amp; Clubs.</h2>
+              <p class="section-subtext mb-0">Explore global mountaineering organizations on the interactive map. Click &ldquo;Locate Me&rdquo; to calculate distances after granting permission.</p>
+            </div>
+            <button type="button" id="locateUserBtn" class="btn-alpine"><i class="bi bi-geo-alt"></i> Locate Me</button>
+          </div>
+
+          <p id="geoStatusText" class="small text-muted-alpine mb-3">Showing global mountaineering organizations. Location is only requested after you click &ldquo;Locate Me&rdquo;.</p>
+
+          <div class="row g-4 mb-5 align-items-stretch">
+            <div class="col-lg-7">
+              <div class="card-alpine p-2 h-100"><div id="clubsMap" class="clubs-map" aria-label="Interactive map of mountaineering clubs"></div></div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card-alpine p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                  <span class="fw-bold small">Directory</span>
+                  <select id="clubRegionFilter" class="form-select form-select-sm form-select-alpine w-auto" aria-label="Filter clubs by region">
+                    <option value="All">All Regions</option>
+                    <option value="North America">North America</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Oceania">Oceania</option>
+                    <option value="South America">South America</option>
+                  </select>
+                </div>
+                <div id="clubsListContainer" class="clubs-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stories" class="pt-4 border-top border-alpine" style="scroll-margin-top:80px;">
+            <p class="kicker-text">Organized Camps</p>
+            <h3 class="h2 fw-bold mb-4">Expedition Success Stories</h3>
+            <div class="row g-4" id="storiesGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 11. GALLERY ==================== -->
+      <section id="gallery" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <p class="kicker-text">Media Archive</p>
+          <h2 class="section-heading">Photo &amp; Video Gallery.</h2>
+          <p class="section-subtext mb-4">Filter by category and click any card to open the lightbox or instructional video player.</p>
+          <div class="d-flex flex-wrap gap-2 mb-4" id="galleryFilterBar" role="group" aria-label="Filter gallery items"></div>
+          <div class="row g-4" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 12. LATEST DEVELOPMENTS ==================== -->
+      <section id="developments" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <p class="kicker-text">Modern Alpinism</p>
+          <h2 class="section-heading">Latest Developments.</h2>
+          <p class="section-subtext mb-4">New gear materials, satellite beacons, forecasting models, and sustainability milestones.</p>
+          <div class="row g-4" id="developmentsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 13. GENERAL GUIDELINES & CHECKLIST ==================== -->
+      <section id="guidelines" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <p class="kicker-text">Safety &amp; Ethics</p>
+          <h2 class="section-heading">General Guidelines.</h2>
+          <p class="section-subtext mb-4">Essential safety principles and an interactive pre-climb readiness checklist.</p>
+          <div class="row g-4 mb-5" id="guidelinesPrinciplesGrid"></div>
+
+          <div class="card-alpine p-4 p-md-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom border-alpine">
+              <div>
+                <h3 class="h3 fw-bold mb-1">Pre-Climb Readiness Checklist</h3>
+                <p class="small text-muted-alpine mb-0">Progress saves in your browser using LocalStorage.</p>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="mono small fw-bold" id="checklistProgressText">0 / 12 completed</span>
+                <button type="button" id="resetChecklistBtn" class="btn-alpine-outline py-2 px-3 small">Reset</button>
+              </div>
+            </div>
+            <div class="progress mb-4" style="height:8px;">
+              <div id="checklistProgressBar" class="progress-bar" role="progressbar" style="width:0%;background:var(--accent);" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="row g-4" id="checklistContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 14. CONTACT ==================== -->
+      <section id="contact" class="page-section border-top border-alpine">
+        <div class="container-xl px-3 px-lg-4">
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-5">
+              <p class="kicker-text">Get in Touch</p>
+              <h2 class="section-heading mb-3">Contact Alpine Ascents.</h2>
+              <p class="small text-muted-alpine lh-lg mb-4">
+                Have questions about mountaineering clubs, training courses, or safety guidelines? Reach out using the details below or validate an inquiry message.
+              </p>
+
+              <div class="card-alpine p-4">
+                <div class="contact-info-row">
+                  <div class="small text-muted-alpine">Headquarters</div>
+                  <div class="fw-semibold" id="contactAddress">Seattle, Washington, USA</div>
+                </div>
+                <div class="contact-info-row">
+                  <div class="small text-muted-alpine">Email</div>
+                  <a id="contactEmail" href="mailto:expeditions@alpineascents-portal.org" class="fw-semibold text-accent-alpine text-decoration-none">expeditions@alpineascents-portal.org</a>
+                </div>
+                <div class="contact-info-row">
+                  <div class="small text-muted-alpine">Phone</div>
+                  <div class="fw-semibold mono" id="contactPhone">+1 (206) 378-1927</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card-alpine p-4 p-md-5">
+                <h3 class="h4 fw-bold mb-3">Send an Inquiry</h3>
+                <form id="contactForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="contactName" class="form-label small fw-medium">Full Name</label>
+                      <input type="text" id="contactName" class="form-control form-control-alpine" placeholder="Your name" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="contactUserEmail" class="form-label small fw-medium">Email Address</label>
+                      <input type="email" id="contactUserEmail" class="form-control form-control-alpine" placeholder="you@example.com" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="contactSubject" class="form-label small fw-medium">Subject</label>
+                      <input type="text" id="contactSubject" class="form-control form-control-alpine" placeholder="Course info, club question, or feedback" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="contactMessage" class="form-label small fw-medium">Message</label>
+                      <textarea id="contactMessage" rows="4" class="form-control form-control-alpine" placeholder="Write your message here…" required></textarea>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+                      <button type="submit" class="btn-alpine">Submit Inquiry</button>
+                      <span class="small text-muted-alpine">Client-side validation only (email delivery requires a backend server).</span>
+                    </div>
+                    <div class="col-12">
+                      <div id="contactFormFeedback" class="form-status-note d-none" role="status"></div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container-xl px-3 px-lg-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-muted-alpine">
+        <span class="fw-bold text-main-alpine">Alpine Ascents</span>
+        <span>HTML5 &middot; CSS3 &middot; Bootstrap 5 &middot; JavaScript &middot; jQuery &middot; JSON</span>
+        <span>&copy; <span id="footerYear">2026</span> Alpine Ascents</span>
+      </div>
+    </footer>
+
+    <!-- ==================== BOTTOM CONTINUOUS SCROLLING TICKER ==================== -->
+    <div class="bottom-ticker" role="region" aria-label="Live date, time, and location ticker">
+      <div class="ticker-track">
+        <span class="ticker-item" id="tickerTextPrimary">Loading date and time…</span>
+        <span class="ticker-item" aria-hidden="true" id="tickerTextClone">Loading date and time…</span>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox / Video Modal -->
+    <div class="modal fade" id="mediaModal" tabindex="-1" aria-labelledby="mediaModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content alpine-modal">
+          <div class="modal-header border-bottom border-alpine">
+            <div>
+              <div class="small text-muted-alpine" id="mediaModalMeta"></div>
+              <h2 class="modal-title fs-5 fw-bold" id="mediaModalTitle"></h2>
+            </div>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0" id="mediaModalBody"></div>
+          <div class="modal-footer border-top border-alpine justify-content-between flex-wrap gap-2">
+            <p class="small text-muted-alpine mb-0" id="mediaModalCaption"></p>
+            <a id="mediaModalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-accent-alpine text-decoration-none d-none">
+              Open video on YouTube &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developments Reader Modal -->
+    <div class="modal fade" id="articleModal" tabindex="-1" aria-labelledby="articleModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content alpine-modal">
+          <div class="modal-header border-bottom border-alpine">
+            <div>
+              <div class="small text-muted-alpine" id="articleModalMeta"></div>
+              <h2 class="modal-title fs-5 fw-bold" id="articleModalTitle"></h2>
+            </div>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <p class="fw-medium mb-3" id="articleModalSummary"></p>
+            <p class="text-muted-alpine mb-0" id="articleModalDetail"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destination Details Modal -->
+    <div class="modal fade" id="destinationModal" tabindex="-1" aria-labelledby="destinationModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content alpine-modal">
+          <div class="modal-header border-bottom border-alpine">
+            <div>
+              <div class="small text-muted-alpine mono" id="destinationModalMeta"></div>
+              <h2 class="modal-title fs-4 fw-bold" id="destinationModalTitle"></h2>
+            </div>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="ratio ratio-16x9 bg-dark overflow-hidden">
+              <img id="destinationModalImg" src="" alt="" class="w-100 h-100 object-cover" />
+            </div>
+            <div class="p-4">
+              <div class="row g-3 pb-3 mb-3 border-bottom border-alpine small">
+                <div class="col-6 col-md-3">
+                  <div class="text-muted-alpine">Elevation</div>
+                  <div class="fw-bold mono" id="destinationModalElev"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="text-muted-alpine">Range</div>
+                  <div class="fw-semibold" id="destinationModalRange"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="text-muted-alpine">Best Season</div>
+                  <div class="fw-semibold" id="destinationModalSeason"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="text-muted-alpine">Difficulty</div>
+                  <div class="fw-semibold" id="destinationModalDiff"></div>
+                </div>
+              </div>
+              <p class="small text-muted-alpine mb-2"><strong>First Ascent:</strong> <span id="destinationModalAscent"></span></p>
+              <p class="mb-0 lh-lg text-main-alpine" id="destinationModalDetail"></p>
+            </div>
+          </div>
+          <div class="modal-footer border-top border-alpine justify-content-between">
+            <button type="button" class="btn-alpine-outline py-2 px-3 small" data-bs-dismiss="modal">Close</button>
+            <button type="button" id="destinationModalJumpBtn" class="btn-alpine py-2 px-4 small">Explore Related Info</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- jQuery 3.7.1 (CDN) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet Map JS (CDN) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Local JSON Fallback Data (used only if fetch('data/mountaineering.json') fails) -->
+    <script src="js/data.js"></script>
+    <!-- Application JavaScript (Vanilla JS + jQuery) -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

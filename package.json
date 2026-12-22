@@ -1,0 +1,16 @@
+{
+  "name": "alpine-ascents",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "[ -d node_modules/.bin ] || bun install || npm install",
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "prebuild": "[ -d node_modules/.bin ] || bun install || npm install",
+    "build": "vite build",
+    "lint": "node --check js/data.js && node --check js/script.js && node --input-type=commonjs -e \"JSON.parse(require('fs').readFileSync('data/mountaineering.json','utf8')); console.log('JSON valid');\""
+  },
+  "dependencies": {
+    "vite": "^8.3.0"
+  }
+}

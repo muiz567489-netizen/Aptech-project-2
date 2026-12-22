@@ -1,0 +1,6 @@
+{
+  "name": "Alpine Ascents",
+  "description": "Responsive single-page mountaineering portal covering history, styles, techniques, sheltering, hazards, records, global clubs with geolocation mapping, gallery, latest developments, and safety guidelines.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
